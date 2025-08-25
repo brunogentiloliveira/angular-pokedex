@@ -1,0 +1,18 @@
+@if (pokemon) {
+    <mat-card class="pokemon-card" [attr.data-type]="pokemon.types[0].type.name">
+        <mat-card-header>
+            <mat-card-title>{{ pokemon.name }}</mat-card-title>
+            <mat-card-subtitle>#{{ pokemon.id.toString().padStart(3, '0') }}</mat-card-subtitle>
+        </mat-card-header>
+        <img mat-card-image [src]="pokemon.sprites.other['official-artwork'].front_default" [alt]="pokemon.name">
+        <mat-card-content>
+            <mat-chip-listbox>
+                @for (typeInfo of pokemon.types; track typeInfo.type.name) {
+                    <mat-chip-option class="pokemon-type-chip" disabled [attr.data-type]="typeInfo.type.name">
+                        {{ typeInfo.type.name }}
+                    </mat-chip-option>
+                }
+            </mat-chip-listbox>
+        </mat-card-content>
+    </mat-card>
+}
